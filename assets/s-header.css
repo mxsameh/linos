@@ -24,6 +24,10 @@
 
 .h_m {
   flex-shrink: 0;
+  display: none;
+  @media (width < 770px) {
+    display: block;
+  }
 }
 
 .h_r {
