@@ -36,6 +36,9 @@
   width: 360rem;
   aspect-ratio: 3/4;
   background-color: #888;
+  @media (width < 770px) {
+    width: 250rem;
+  }
 }
 .images figure:nth-of-type(1) {
   left: 10vw;
