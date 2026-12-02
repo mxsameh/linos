@@ -2,6 +2,7 @@
   display: flex;
   color: white;
   @media (width < 770px) {
+    flex-direction: column;
   }
 }
 
