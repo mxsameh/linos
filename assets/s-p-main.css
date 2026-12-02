@@ -72,8 +72,13 @@
 .images figure:nth-of-type(4) {
   left: 16vw;
   bottom: 18vh;
-  /* animation: imageA 12s linear infinite;
-  animation-delay: 6s; */
+  animation: imageA 12s linear infinite;
+  animation-delay: 6s;
+
+  @media (width < 770px) {
+    right: 28vw;
+    bottom: 10vh;
+  }
 }
 
 .f {
