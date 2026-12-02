@@ -103,8 +103,7 @@
 }
 
 .tt__tab {
-  font-size: 36rem;
-  line-height: 1.2;
+  font-size: 40rem;
   color: #787878;
   transition: color 0.3s ease;
   cursor: pointer;
