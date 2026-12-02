@@ -55,8 +55,8 @@
   animation: imageA 12s linear infinite;
   animation-delay: 3s;
   @media (width < 770px) {
-    left: 5vw;
-    top: 12vh;
+    left: 28vw;
+    top: 24vh;
   }
 }
 .images figure:nth-of-type(3) {
