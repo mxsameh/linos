@@ -227,7 +227,8 @@ MENU DRAWER
 .d_item-h {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  /* justify-content: space-between; */
+  justify-content: center;
 }
 .d_item span {
   font-size: 16px;
