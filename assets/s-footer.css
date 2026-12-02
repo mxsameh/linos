@@ -29,6 +29,11 @@
     display: flex;
   }
 }
+.f_l > div {
+  @media (width < 770px) {
+    flex: 1;
+  }
+}
 .f_l h4 {
   font-size: 16rem;
   font-weight: normal;
