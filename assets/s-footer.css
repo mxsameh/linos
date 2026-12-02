@@ -10,6 +10,9 @@
   padding: 24rem var(--p-i);
   flex-basis: 100%;
   background-color: #532911;
+  @media (width < 770px) {
+
+  }
 }
 .f_r {
   padding: 24rem var(--p-i);
