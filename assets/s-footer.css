@@ -1,6 +1,8 @@
 .f {
   display: flex;
   color: white;
+  @media (width < 770px) {
+  }
 }
 
 .f_l {
