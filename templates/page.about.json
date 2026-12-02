@@ -11,26 +11,6 @@
   "sections": {
     "main": {
       "type": "p-about",
-      "blocks": {
-        "category_VGkHni": {
-          "type": "category",
-          "settings": {
-            "label": "birthdays",
-            "image": "shopify://shop_images/Frame_1-Photoroom.png"
-          }
-        },
-        "category_cRcyUe": {
-          "type": "category",
-          "settings": {
-            "label": "weddings",
-            "image": "shopify://shop_images/Frame_25-Photoroom.png"
-          }
-        }
-      },
-      "block_order": [
-        "category_VGkHni",
-        "category_cRcyUe"
-      ],
       "settings": {}
     },
     "enquire_D8F6Tc": {

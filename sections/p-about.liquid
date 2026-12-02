@@ -11,150 +11,321 @@
     </p>
   </div>
 
-  <section>
-    <section
-      class="portfolio-tabs"
-      id="portfolio-tabs-{{ section.id }}"
-    >
-      <div class="portfolio-tabs__inner">
-        <div class="portfolio-tabs__image-wrap">
-          {%- for block in section.blocks -%}
-            {%- liquid
-              assign is_first = forloop.first
-            -%}
-            {%- if block.settings.image -%}
-              <img
-                class="portfolio-tabs__image{% if is_first %} is-active{% endif %}"
-                data-category-image="{{ block.id }}"
-                src="{{ block.settings.image | image_url: width: 800 }}"
-                srcset="
-                  {{ block.settings.image | image_url: width: 400 }} 400w,
-                  {{ block.settings.image | image_url: width: 600 }} 600w,
-                  {{ block.settings.image | image_url: width: 800 }} 800w,
-                  {{ block.settings.image | image_url: width: 1000 }} 1000w
-                "
-                sizes="(max-width: 700px) 70vw, 800px"
-                alt="{{ block.settings.label | escape }}"
-                width="{{ block.settings.image.width }}"
-                height="{{ block.settings.image.height }}"
-                loading="{% if is_first %}eager{% else %}lazy{% endif %}"
-                {{ block.shopify_attributes }}
-              >
-            {%- else -%}
-              {{ 'lifestyle-1' | placeholder_svg_tag: 'portfolio-tabs__image portfolio-tabs__image--placeholder' }}
-            {%- endif -%}
-          {%- endfor -%}
+  <section
+    class="tt"
+    data-tt
+    style="
+      --tt-bg: {{ section.settings.bg }};
+      --tt-active: {{ section.settings.color_active }};
+      --tt-idle: {{ section.settings.color_idle }};
+      --tt-w: {{ section.settings.image_width }}rem;
+      --tt-wm: {{ section.settings.image_width_mobile }}rem;
+      --tt-pt: {{ section.settings.padding_top }}rem;
+      --tt-pb: {{ section.settings.padding_bottom }}rem;
+    "
+  >
+    <div class="tt__media">
+      {%- for block in section.blocks -%}
+        <figure
+          class="tt__fig{% if forloop.first %} is-active{% endif %}"
+          id="tt-panel-{{ block.id }}"
+          role="tabpanel"
+          aria-labelledby="tt-tab-{{ block.id }}"
+          data-tt-panel="{{ block.id }}"
+        >
+          {%- if block.settings.image != blank -%}
+            {{
+              block.settings.image
+              | image_url: width: 1000
+              | image_tag:
+                widths: '400, 600, 800, 1000',
+                sizes: '(min-width: 770px) 340px, 60vw',
+                loading: 'eager',
+                alt: block.settings.label
+            }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'tt__placeholder' }}
+          {%- endif -%}
+        </figure>
+      {%- endfor -%}
+    </div>
+
+    <div class="tt__tabs" role="tablist" data-tt-tabs>
+      {%- for block in section.blocks -%}
+        <div class="tt__item">
+          <button
+            type="button"
+            class="tt__tab{% if forloop.first %} is-active{% endif %}"
+            id="tt-tab-{{ block.id }}"
+            role="tab"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-controls="tt-panel-{{ block.id }}"
+            tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+            data-tt-tab="{{ block.id }}"
+            {{ block.shopify_attributes }}
+          >
+            {{ block.settings.label }}
+          </button>
         </div>
+      {%- endfor -%}
+    </div>
+  </section>
 
-        <nav>
-          {%- for block in section.blocks -%}
-            <button
-              type="button"
-              class="portfolio-tabs__tab{% if forloop.first %} is-active{% endif %}"
-              data-category-tab="{{ block.id }}"
-              role="tab"
-              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-              aria-controls="portfolio-tabs-{{ section.id }}"
-              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
-              {{ block.shopify_attributes }}
-            >
-              {{ block.settings.label }}
-            </button>
-            {%- unless forloop.last -%}
-              <span class="portfolio-tabs__divider" aria-hidden="true">&mdash;</span>
-            {%- endunless -%}
-          {%- endfor -%}
-        </nav>
-      </div>
-    </section>
+  {% stylesheet %}
+    .tt {
+      background: var(--tt-bg);
+      padding-top: var(--tt-pt);
+      padding-bottom: var(--tt-pb);
+      padding-inline: var(--p-i, 24rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 72rem;
+      @media (width < 770px) {
+        gap: 40rem;
+      }
+    }
 
-    <script>
-      (function () {
-        var section = document.getElementById('portfolio-tabs-{{ section.id }}');
-        if (!section) return;
+    .tt__media {
+      position: relative;
+      width: var(--tt-w);
+      aspect-ratio: 3 / 4;
+      @media (width < 770px) {
+        width: var(--tt-wm);
+      }
+    }
+    .tt__fig {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+    }
+    .tt__fig.is-active {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.5s ease, visibility 0s;
+    }
+    .tt__fig img,
+    .tt__fig svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tt__placeholder {
+      background: rgb(0 0 0 / 0.06);
+    }
 
-        var tabs = Array.prototype.slice.call(section.querySelectorAll('[data-category-tab]'));
-        var images = Array.prototype.slice.call(section.querySelectorAll('[data-category-image]'));
+    .tt__tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 14rem;
+      max-width: 1100rem;
+      @media (width < 770px) {
+        max-width: 100%;
+        row-gap: 10rem;
+      }
+    }
+    .tt__item {
+      display: flex;
+      align-items: center;
+    }
+    /* the thin line between tabs; hidden on the last tab of each row (class set by JS) */
+    .tt__item::after {
+      content: '';
+      width: 28rem;
+      height: 1px;
+      margin-inline: 22rem;
+      background: var(--tt-idle);
+      @media (width < 770px) {
+        width: 14rem;
+        margin-inline: 10rem;
+      }
+    }
+    .tt__item:last-child::after,
+    .tt__item.is-eol::after {
+      display: none;
+    }
 
-        function activate(tab) {
-          var targetId = tab.getAttribute('data-category-tab');
+    .tt__tab {
+      font-size: 36rem;
+      line-height: 1.2;
+      color: var(--tt-idle);
+      transition: color 0.3s ease;
+      cursor: pointer;
+      @media (width < 770px) {
+        font-size: 20rem;
+      }
+    }
+    .tt__tab:hover,
+    .tt__tab.is-active {
+      color: var(--tt-active);
+    }
+    .tt__tab:focus-visible {
+      outline: 1px solid var(--tt-active);
+      outline-offset: 4px;
+    }
 
+    @media (prefers-reduced-motion: reduce) {
+      .tt__fig,
+      .tt__fig.is-active,
+      .tt__tab {
+        transition: none;
+      }
+    }
+  {% endstylesheet %}
+
+  {% javascript %}
+    (function () {
+      function setup(root) {
+        if (root.dataset.ttReady === 'true') return;
+        root.dataset.ttReady = 'true';
+
+        var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-tt-tab]'));
+        var panels = root.querySelectorAll('[data-tt-panel]');
+        var list = root.querySelector('[data-tt-tabs]');
+
+        function activate(id, focus) {
           tabs.forEach(function (t) {
-            var isActive = t === tab;
-            t.classList.toggle('is-active', isActive);
-            t.setAttribute('aria-selected', isActive ? 'true' : 'false');
-            t.setAttribute('tabindex', isActive ? '0' : '-1');
+            var on = t.dataset.ttTab === id;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            if (on && focus) t.focus();
           });
-
-          images.forEach(function (img) {
-            img.classList.toggle('is-active', img.getAttribute('data-category-image') === targetId);
+          panels.forEach(function (p) {
+            p.classList.toggle('is-active', p.dataset.ttPanel === id);
           });
         }
 
-        tabs.forEach(function (tab, index) {
-          tab.addEventListener('click', function () {
-            activate(tab);
+        tabs.forEach(function (t, i) {
+          t.addEventListener('click', function () {
+            activate(t.dataset.ttTab);
           });
-
-          // Roving tabindex: left/right (or up/down) arrow keys move focus between tabs
-          tab.addEventListener('keydown', function (event) {
-            var nextIndex = null;
-
-            if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-              nextIndex = (index + 1) % tabs.length;
-            } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-              nextIndex = (index - 1 + tabs.length) % tabs.length;
-            }
-
-            if (nextIndex !== null) {
-              event.preventDefault();
-              tabs[nextIndex].focus();
-              activate(tabs[nextIndex]);
+          t.addEventListener('keydown', function (e) {
+            var n = null;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = tabs[(i + 1) % tabs.length];
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = tabs[(i - 1 + tabs.length) % tabs.length];
+            if (e.key === 'Home') n = tabs[0];
+            if (e.key === 'End') n = tabs[tabs.length - 1];
+            if (n) {
+              e.preventDefault();
+              activate(n.dataset.ttTab, true);
             }
           });
         });
-      })();
-    </script>
 
-    <div></div>
-  </section>
+        // hide the separator line at the end of every wrapped row
+        function markRowEnds() {
+          var items = Array.prototype.slice.call(list.children);
+          items.forEach(function (item, i) {
+            var next = items[i + 1];
+            item.classList.toggle('is-eol', !next || next.offsetTop > item.offsetTop + 2);
+          });
+        }
+        markRowEnds();
+        if (window.ResizeObserver) {
+          root._ttObserver = new ResizeObserver(markRowEnds);
+          root._ttObserver.observe(list);
+        } else {
+          window.addEventListener('resize', markRowEnds);
+        }
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(markRowEnds);
+
+        // Theme editor: jump to the block being edited
+        root.addEventListener('shopify:block:select', function (e) {
+          var t = e.target.closest('[data-tt-tab]') || e.target.querySelector('[data-tt-tab]');
+          if (t) activate(t.dataset.ttTab);
+        });
+      }
+
+      function init(scope) {
+        (scope || document).querySelectorAll('[data-tt]').forEach(setup);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+          init();
+        });
+      } else {
+        init();
+      }
+
+      document.addEventListener('shopify:section:load', function (e) {
+        init(e.target);
+      });
+      document.addEventListener('shopify:section:unload', function (e) {
+        var root = e.target.querySelector('[data-tt]');
+        if (root && root._ttObserver) root._ttObserver.disconnect();
+      });
+    })();
+  {% endjavascript %}
 </div>
 
 {% schema %}
 {
-  "name": "Portfolio Category Tabs",
+  "name": "Tabs Showcase",
   "tag": "section",
-  "class": "shopify-section--portfolio-tabs",
-  "settings": [],
+  "class": "section-tabs-showcase",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#FCEBDC" },
+    { "type": "color", "id": "color_active", "label": "Active tab", "default": "#000000" },
+    { "type": "color", "id": "color_idle", "label": "Inactive tabs", "default": "#7A7A7A" },
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "Image width (desktop)",
+      "min": 200,
+      "max": 700,
+      "step": 10,
+      "default": 340
+    },
+    {
+      "type": "range",
+      "id": "image_width_mobile",
+      "label": "Image width (mobile)",
+      "min": 140,
+      "max": 380,
+      "step": 10,
+      "default": 230
+    },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 300, "step": 10, "default": 160 },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "default": 120
+    }
+  ],
   "blocks": [
     {
-      "type": "category",
-      "name": "Category",
+      "type": "tab",
+      "name": "Tab",
       "settings": [
-        {
-          "type": "text",
-          "id": "label",
-          "label": "Label",
-          "default": "Category"
-        },
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Image"
-        }
+        { "type": "text", "id": "label", "label": "Label", "default": "Tab" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Portrait 3:4 works best." }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Portfolio Category Tabs",
+      "name": "Tabs Showcase",
       "blocks": [
-        { "type": "category", "settings": { "label": "Weddings" } },
-        { "type": "category", "settings": { "label": "Engagements" } },
-        { "type": "category", "settings": { "label": "Grazing Tables" } },
-        { "type": "category", "settings": { "label": "Wedding cakes" } },
-        { "type": "category", "settings": { "label": "Children's Celebrations" } },
-        { "type": "category", "settings": { "label": "Desert Tables" } }
+        { "type": "tab", "settings": { "label": "Weddings" } },
+        { "type": "tab", "settings": { "label": "Engagements" } },
+        { "type": "tab", "settings": { "label": "Grazing Tables" } },
+        { "type": "tab", "settings": { "label": "Wedding cakes" } },
+        { "type": "tab", "settings": { "label": "Children's Celebrations" } },
+        { "type": "tab", "settings": { "label": "Desert Tables" } }
       ]
     }
   ]
