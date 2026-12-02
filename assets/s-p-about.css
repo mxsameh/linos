@@ -105,6 +105,7 @@
 .tt__tab {
   font-size: 40rem;
   color: #787878;
+  text-transform: capitalize;
   transition: color 0.3s ease;
   cursor: pointer;
   @media (width < 770px) {
