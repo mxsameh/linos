@@ -47,7 +47,7 @@
           <button
             type="button"
             class="tt__tab{% if forloop.first %} is-active{% endif %}"
-            id="tt-tab-{{ block.id }}"
+            {% comment %} id="tt-tab-{{ block.id }}" {% endcomment %}
             role="tab"
             aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
             aria-controls="tt-panel-{{ block.id }}"
