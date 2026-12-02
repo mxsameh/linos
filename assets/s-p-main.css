@@ -13,6 +13,9 @@
 }
 .m .logo {
   width: 550rem;
+  @media (width < 770px) {
+    width: 300rem;
+  }
 }
 .m .logo svg {
   /* mix-blend-mode: difference;
