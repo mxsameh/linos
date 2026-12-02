@@ -76,7 +76,7 @@
   animation-delay: 6s;
 
   @media (width < 770px) {
-    right: 32vw;
+    right: 40vw;
     bottom: 10vh;
   }
 }
