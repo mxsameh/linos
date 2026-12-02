@@ -234,7 +234,8 @@ MENU DRAWER
   justify-content: center;
 }
 .d_item span {
-  font-size: 16px;
+  font-family: 'cg';
+  font-size: 20px;
   font-weight: 500;
 }
 .d_item svg {
