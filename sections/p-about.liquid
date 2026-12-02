@@ -14,15 +14,6 @@
   <section
     class="tt"
     data-tt
-    style="
-      --tt-bg: {{ section.settings.bg }};
-      --tt-active: {{ section.settings.color_active }};
-      --tt-idle: {{ section.settings.color_idle }};
-      --tt-w: {{ section.settings.image_width }}rem;
-      --tt-wm: {{ section.settings.image_width_mobile }}rem;
-      --tt-pt: {{ section.settings.padding_top }}rem;
-      --tt-pb: {{ section.settings.padding_bottom }}rem;
-    "
   >
     <div class="tt__media">
       {%- for block in section.blocks -%}
