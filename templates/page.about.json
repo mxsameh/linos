@@ -12,24 +12,56 @@
     "main": {
       "type": "p-about",
       "blocks": {
+        "tab_CaaAGa": {
+          "type": "tab",
+          "settings": {
+            "label": "weddings",
+            "image": "shopify://shop_images/Frame_14-Photoroom.png"
+          }
+        },
+        "tab_wMaAJb": {
+          "type": "tab",
+          "settings": {
+            "label": "Wedding cakes",
+            "image": "shopify://shop_images/Frame_30.png"
+          }
+        },
+        "tab_XTcfky": {
+          "type": "tab",
+          "settings": {
+            "label": "Engagements",
+            "image": "shopify://shop_images/Frame_29.png"
+          }
+        },
+        "tab_hBQ79j": {
+          "type": "tab",
+          "settings": {
+            "label": "Grazing Tables",
+            "image": "shopify://shop_images/Frame_28.png"
+          }
+        },
         "tab_t8FYcj": {
           "type": "tab",
           "settings": {
-            "label": "birthdays",
+            "label": "Children's Celebrations",
             "image": "shopify://shop_images/Frame_19-Photoroom.png"
           }
         },
-        "tab_tbwTpN": {
+        "tab_tzcHcm": {
           "type": "tab",
           "settings": {
-            "label": "wedding",
-            "image": "shopify://shop_images/Frame_9-Photoroom.png"
+            "label": "Desert Tables",
+            "image": "shopify://shop_images/Frame_11-Photoroom.png"
           }
         }
       },
       "block_order": [
+        "tab_CaaAGa",
+        "tab_wMaAJb",
+        "tab_XTcfky",
+        "tab_hBQ79j",
         "tab_t8FYcj",
-        "tab_tbwTpN"
+        "tab_tzcHcm"
       ],
       "settings": {}
     },
