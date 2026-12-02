@@ -3,7 +3,7 @@
   --p-i: 20rem;
   --c-bg: #feeada;
   @media (width < 770px) {
-    --h-h: 92rem;
+    --h-h: 27rem;
     --p-i: 20rem;
   }
 }
