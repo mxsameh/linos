@@ -41,6 +41,7 @@
   color: #888;
   text-transform: uppercase;
   @media (width < 770px) {
+    font-size: 14rem;
     text-align: center;
   }
 }
@@ -51,6 +52,10 @@
   flex-direction: column;
   gap: 8rem;
   font-size: 16rem;
+  @media (width < 770px) {
+    font-size: 14rem;
+    align-items: center;
+  }
 }
 
 .f_l .b {
