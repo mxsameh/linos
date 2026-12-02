@@ -74,7 +74,6 @@
   bottom: 18vh;
   animation: imageA 12s linear infinite;
   animation-delay: 6s;
-
   @media (width < 770px) {
     right: 40vw;
     bottom: 10vh;
