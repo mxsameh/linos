@@ -30,7 +30,7 @@
     justify-content: space-between;
   }
 }
-.f_l > div {
+.f_l .t > div {
   @media (width < 770px) {
     flex: 1;
   }
