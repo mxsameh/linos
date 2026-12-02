@@ -32,9 +32,11 @@
     </div>
 
     <div class="h_r-m">
-      <div id="search-btn">
-        {{ 'i-search.svg' | inline_asset_content }}
-      </div>
+      {% comment %}
+        <div id="search-btn">
+          {{ 'i-search.svg' | inline_asset_content }}
+        </div>
+      {% endcomment %}
       <div id="cart-btn">
         {{ 'i-bag.svg' | inline_asset_content }}
         <div class="h_r-m_cc" id="cart-count">{{- cart.item_count -}}</div>
@@ -46,7 +48,7 @@
   {% render 'menu-drawer' %}
 
   <!-- SEARCH MODAL -->
-  {% render 'search-modal' %}
+  {% comment %} {% render 'search-modal' %} {% endcomment %}
 </div>
 
 {% schema %}
